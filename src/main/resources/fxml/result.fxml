@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.atm.controller.ResultController"
+            stylesheets="@../css/style.css"
+            minWidth="480" minHeight="780"
+            style="-fx-background-color: #0A1628;">
+
+    <!-- ── Header ─────────────────────────────────────────────── -->
+    <top>
+        <VBox styleClass="atm-header" alignment="CENTER" spacing="3">
+            <Label text="ATM SIMULATION" styleClass="atm-logo-text"/>
+            <Label text="SECURE BANKING TERMINAL" styleClass="atm-logo-sub"/>
+        </VBox>
+    </top>
+
+    <!-- ── Content ────────────────────────────────────────────── -->
+    <center>
+        <VBox alignment="CENTER" spacing="16"
+              style="-fx-padding: 24 20 20 20; -fx-background-color: transparent;">
+
+            <!-- Result card (success or failure — styled dynamically) -->
+            <VBox fx:id="resultCard" alignment="CENTER" spacing="10"
+                  maxWidth="400" maxHeight="Infinity">
+
+                <Label fx:id="resultIcon" text="" styleClass="result-icon-success"
+                       alignment="CENTER" maxWidth="Infinity"/>
+                <Label fx:id="resultTitle" text="" styleClass="result-title-success"
+                       alignment="CENTER" maxWidth="Infinity"/>
+                <Label fx:id="resultMessage" text="" styleClass="result-message"
+                       maxWidth="360" wrapText="true"/>
+
+            </VBox>
+
+            <!-- Receipt details card -->
+            <VBox fx:id="receiptCard" styleClass="receipt-card" spacing="12"
+                  maxWidth="400">
+
+                <HBox alignment="CENTER_LEFT" spacing="0">
+                    <Label text="TRANSACTION DETAILS" styleClass="atm-field-label"
+                           HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+
+                <Pane styleClass="divider-line" maxWidth="Infinity"/>
+
+                <!-- Type row -->
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Type" styleClass="receipt-label" minWidth="120"/>
+                    <Label fx:id="typeValue" text="—" styleClass="receipt-value"/>
+                </HBox>
+
+                <!-- Amount row (hidden for balance inquiry) -->
+                <HBox fx:id="amountRow" alignment="CENTER_LEFT">
+                    <Label text="Amount" styleClass="receipt-label" minWidth="120"/>
+                    <Label fx:id="amountValue" text="—" styleClass="receipt-value"/>
+                </HBox>
+
+                <!-- Balance row -->
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Balance" styleClass="receipt-label" minWidth="120"/>
+                    <Label fx:id="balanceValue" text="—" styleClass="receipt-balance"/>
+                </HBox>
+
+                <!-- Account row -->
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Account #" styleClass="receipt-label" minWidth="120"/>
+                    <Label fx:id="accountValue" text="—" styleClass="receipt-value"/>
+                </HBox>
+
+            </VBox>
+
+            <!-- Back to Menu button -->
+            <Button text="←  Back to Menu" onAction="#onBackToMenu"
+                    styleClass="btn-primary" maxWidth="400"/>
+
+        </VBox>
+    </center>
+
+    <!-- ── Footer ─────────────────────────────────────────────── -->
+    <bottom>
+        <HBox styleClass="atm-footer" alignment="CENTER">
+            <Label text="© ATM Simulation  |  Secure Connection Active"
+                   styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

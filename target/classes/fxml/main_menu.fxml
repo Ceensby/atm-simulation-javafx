@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.atm.controller.MainMenuController"
+            stylesheets="@../css/style.css"
+            minWidth="480" minHeight="780"
+            style="-fx-background-color: #0A1628;">
+
+    <!-- ── Header ─────────────────────────────────────────────── -->
+    <top>
+        <VBox styleClass="atm-header" alignment="CENTER" spacing="3">
+            <Label text="ATM SIMULATION" styleClass="atm-logo-text"/>
+            <Label text="SECURE BANKING TERMINAL" styleClass="atm-logo-sub"/>
+        </VBox>
+    </top>
+
+    <!-- ── Content ────────────────────────────────────────────── -->
+    <center>
+        <VBox alignment="CENTER" spacing="16"
+              style="-fx-padding: 24 20 20 20; -fx-background-color: transparent;">
+
+            <!-- Welcome card -->
+            <VBox styleClass="screen-card" spacing="4" maxWidth="400">
+                <Label fx:id="welcomeLabel" text="Welcome Back!"
+                       styleClass="label-welcome"/>
+                <Label fx:id="accountLabel" text="Account #---"
+                       styleClass="label-account-number"/>
+            </VBox>
+
+            <!-- Menu card -->
+            <VBox styleClass="screen-card" spacing="10" maxWidth="400">
+                <Label text="SELECT TRANSACTION" styleClass="atm-field-label"/>
+                <Pane styleClass="divider-line" maxWidth="Infinity"/>
+
+                <Button text="Check Balance"
+                        onAction="#onCheckBalance"
+                        styleClass="menu-btn" maxWidth="Infinity"/>
+
+                <Button text="Withdraw Cash"
+                        onAction="#onWithdraw"
+                        styleClass="menu-btn" maxWidth="Infinity"/>
+
+                <Button text="Deposit Cash"
+                        onAction="#onDeposit"
+                        styleClass="menu-btn" maxWidth="Infinity"/>
+
+                <Button text="Transfer Money"
+                        onAction="#onTransfer"
+                        styleClass="menu-btn" maxWidth="Infinity"/>
+
+                <Pane styleClass="divider-line" maxWidth="Infinity"/>
+
+                <Button text="End Session"
+                        onAction="#onEndSession"
+                        styleClass="menu-btn menu-btn-end" maxWidth="Infinity"/>
+            </VBox>
+
+        </VBox>
+    </center>
+
+    <!-- ── Footer ─────────────────────────────────────────────── -->
+    <bottom>
+        <HBox styleClass="atm-footer" alignment="CENTER">
+            <Label text="© ATM Simulation  |  Secure Connection Active"
+                   styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

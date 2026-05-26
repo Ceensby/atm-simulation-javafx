@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.atm.controller.TransferController"
+            stylesheets="@../css/style.css"
+            minWidth="480" minHeight="780"
+            style="-fx-background-color: #0A1628;">
+
+    <!-- ── Header ─────────────────────────────────────────────── -->
+    <top>
+        <VBox styleClass="atm-header" alignment="CENTER" spacing="3">
+            <Label text="ATM SIMULATION" styleClass="atm-logo-text"/>
+            <Label text="SECURE BANKING TERMINAL" styleClass="atm-logo-sub"/>
+        </VBox>
+    </top>
+
+    <!-- ── Content ────────────────────────────────────────────── -->
+    <center>
+        <VBox alignment="CENTER" spacing="16"
+              style="-fx-padding: 20 20 16 20; -fx-background-color: transparent;">
+
+            <VBox styleClass="screen-card" spacing="14" maxWidth="400">
+
+                <Label text="Transfer Money" styleClass="screen-title"/>
+                <Label text="Enter the target account number and the amount to send."
+                       styleClass="screen-subtitle" wrapText="true"/>
+
+                <Pane styleClass="divider-line" maxWidth="Infinity"/>
+
+                <!-- Target account field -->
+                <VBox spacing="5">
+                    <Label text="TARGET CREDIT CARD NUMBER" styleClass="atm-field-label"/>
+                    <TextField fx:id="targetAccountField"
+                               promptText="Enter 16-digit card number"
+                               styleClass="atm-text-field"/>
+                </VBox>
+
+                <!-- Amount display -->
+                <VBox spacing="5">
+                    <Label text="AMOUNT" styleClass="atm-field-label"/>
+                    <Label fx:id="amountDisplay" text="0"
+                           styleClass="amount-display" maxWidth="Infinity"/>
+                </VBox>
+
+                <!-- Numeric Keypad -->
+                <GridPane hgap="8" vgap="8" alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="80" halignment="CENTER"/>
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="80" halignment="CENTER"/>
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="80" halignment="CENTER"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="56" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="56" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="56" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="56" vgrow="SOMETIMES"/>
+                    </rowConstraints>
+
+                    <Button text="7" onAction="#onDigit" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Button text="8" onAction="#onDigit" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Button text="9" onAction="#onDigit" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+
+                    <Button text="4" onAction="#onDigit" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Button text="5" onAction="#onDigit" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Button text="6" onAction="#onDigit" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+                    <Button text="1" onAction="#onDigit" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Button text="2" onAction="#onDigit" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Button text="3" onAction="#onDigit" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+
+                    <Button text="." onAction="#onDecimal" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <Button text="0" onAction="#onDigit" styleClass="keypad-btn"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Button fx:id="backspaceBtn" text="⌫" onAction="#onBackspace"
+                            styleClass="keypad-btn" maxWidth="Infinity"
+                            GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                </GridPane>
+
+                <!-- Error label -->
+                <Label fx:id="errorLabel" text="" styleClass="label-error"
+                       alignment="CENTER" maxWidth="Infinity" wrapText="true"/>
+
+                <!-- Action buttons -->
+                <HBox spacing="10">
+                    <Button text="Cancel" onAction="#onCancel"
+                            styleClass="btn-secondary" HBox.hgrow="ALWAYS"
+                            maxWidth="Infinity"/>
+                    <Button text="Confirm Transfer" onAction="#onConfirm"
+                            styleClass="btn-primary" HBox.hgrow="ALWAYS"
+                            maxWidth="Infinity"/>
+                </HBox>
+
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- ── Footer ─────────────────────────────────────────────── -->
+    <bottom>
+        <HBox styleClass="atm-footer" alignment="CENTER">
+            <Label text="© ATM Simulation  |  Secure Connection Active"
+                   styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
